@@ -1,4 +1,5 @@
 # Steps to create custom login page:
+## Add login link in blog/header.html file
 ## 1 - Create handler method to handle /login request
 ```
 @GetMapping("/login")
