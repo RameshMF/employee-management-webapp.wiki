@@ -8,7 +8,7 @@
 ```java
 .logout(
                            logout -> logout
-                          .logoutRequestMatcher(new AntPathRequestMatcher("/login"))
+                          .logoutRequestMatcher(new AntPathRequestMatcher("/logout"))
                           .permitAll()
                 );
 ```
