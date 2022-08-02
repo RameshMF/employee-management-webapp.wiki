@@ -43,9 +43,6 @@ public String loginForm() {
             <div th:if="${param.error}">
                 <div class="alert alert-danger">Invalid Email and Password.</div>
             </div>
-            <div th:if="${param.logout}">
-                <div class="alert alert-success">You have been logged out.</div>
-            </div>
             <div class="card">
                 <div class="card-header">
                     <h3 class="text-center">Login Form</h3>
