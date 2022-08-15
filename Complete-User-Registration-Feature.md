@@ -1,3 +1,13 @@
+# 1. Create and Setup Spring Boot Project in IntelliJ
+Add below dependencies
+- Web
+- Spring Data JPA
+- MySQL driver
+- Thymeleaf
+- Lombok
+- Validation
+
+Add spring security later
 # 3. Configure MySQL Database in Spring Boot App
 ```
 spring.datasource.url=jdbc:mysql://localhost:3306/demo
@@ -377,4 +387,61 @@ Just above card-header, add below code
                 <div class="alert alert-info">You've successfully registered
                     to our app!</div>
             </div>
+```
+# 10. Adding Validation to User Registration Form
+## 1. Add Validation annotations to UserDto model class
+```java
+package com.example.registrationlogindemo.dto;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotEmpty;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+public class UserDto
+{
+    private Long id;
+    @NotEmpty
+    private String firstName;
+    @NotEmpty
+    private String lastName;
+    @NotEmpty(message = "Email should not be empty")
+    @Email
+    private String email;
+    @NotEmpty(message = "Password should not be empty")
+    private String password;
+}
+```
+##  2. Enable Validation using @Valid annotation at handler method
+##  3. Use BindingResult to check the errors and return to UI
+```java
+    // handler method to handle register user form submit request
+    @PostMapping("/register/save")
+    public String registration(@ModelAttribute("user") UserDto user,
+                               BindingResult result,
+                               Model model){
+        userService.saveUser(user);
+
+        User existing = userService.findByEmail(user.getEmail());
+        if (existing != null) {
+            result.rejectValue("email", null, "There is already an account registered with that email");
+        }
+        if (result.hasErrors()) {
+            model.addAttribute("user", user);
+            return "register";
+        }
+        return "redirect:/register?success";
+    }
+```
+## Display Errors messages in form input fields
+```
+                        <p th:errors="*{firstName}" class="text-danger"
+                           th:if="${#fields.hasErrors('firstName')}">
+                        </p>
 ```
