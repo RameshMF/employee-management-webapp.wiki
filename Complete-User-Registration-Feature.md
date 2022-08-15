@@ -419,11 +419,19 @@ public class UserDto
 }
 ```
 ##  2. Enable Validation using @Valid annotation at handler method
+```
+    // handler method to handle register user form submit request
+    @PostMapping("/register/save")
+    public String registration(@Valid @ModelAttribute("user") UserDto user){
+        userService.saveUser(user);
+        return "redirect:/register?success";
+    }
+```
 ##  3. Use BindingResult to check the errors and return to UI
 ```java
     // handler method to handle register user form submit request
     @PostMapping("/register/save")
-    public String registration(@ModelAttribute("user") UserDto user,
+    public String registration(@Valid @ModelAttribute("user") UserDto user,
                                BindingResult result,
                                Model model){
         userService.saveUser(user);
