@@ -454,7 +454,7 @@ public class UserDto
                         </p>
 ```
 # 11. Add Spring Security and Use Spring Security’s Default Login and Logout Features
-```
+
 ## 1. Add Spring boot stater security dependency to our app
 ```
 		<dependency>
@@ -484,7 +484,7 @@ spring.security.user.password=ramesh
     }
 ```
 ## 2 - Create Custom Login Form
-```
+```html
 <!DOCTYPE html>
 <html lang="en"
       xmlns:th="http://www.thymeleaf.org"
