@@ -69,7 +69,7 @@
 </body>
 </html>
 ```
-## Message Expressions
+## 3. Message Expressions
 ### 1. Create messages.properties file and add the following content
 ```properties
 app.name=Blog Application
@@ -99,7 +99,7 @@ welcome.message=Hello, welcome to our blog application
 </body>
 </html>
 ```
-## Link Expression
+## 4. Link Expression
 ### 1. Create a handler method to handle the http://localhost:8080/message-expression request
 ```java
     @GetMapping("link-expression")
@@ -138,7 +138,7 @@ Complete code:
 </body>
 </html>
 ```
-## Fragment Expressions
+## 5. Fragment Expressions
 ### common/header.html
 ```html
 <!DOCTYPE html>
